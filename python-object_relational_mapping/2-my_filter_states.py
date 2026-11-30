@@ -17,11 +17,11 @@ if __name__ == "__main__":
     try:
         cursor = connection.cursor()
         try:
+            name_hex = sys.argv[4].encode("utf-8").hex()
             cursor.execute(
                 "SELECT * FROM states "
-                "WHERE BINARY name = %s "
-                "ORDER BY id ASC",
-                (sys.argv[4],),
+                "WHERE BINARY name = UNHEX('{}') "
+                "ORDER BY id ASC".format(name_hex)
             )
             for row in cursor:
                 print(row)
