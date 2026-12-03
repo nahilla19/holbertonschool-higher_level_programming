@@ -42,6 +42,9 @@ def add_user():
     username = user.get("username")
     if not username:
         return jsonify({"error": "Username is required"}), 400
+    if username in users:
+        return jsonify({"error": "Username already exists"}), 400
+
     users[username] = user
     return jsonify({"message": "User added", "user": user}), 201
 
