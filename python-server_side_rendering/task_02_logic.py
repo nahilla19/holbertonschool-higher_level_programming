@@ -33,7 +33,7 @@ def items():
     data_path = Path(__file__).resolve().parent / 'items.json'
     with data_path.open(encoding='utf-8') as data_file:
         data = json.load(data_file)
-    return render_template('items.html', items=data['items'])
+    return render_template('items.html', items=data.get('items', []))
 
 
 if __name__ == '__main__':
