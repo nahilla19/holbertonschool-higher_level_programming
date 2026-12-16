@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+#!/usr/bin/node
 const size = parseInt(process.argv[2], 10);
 
 if (isNaN(size)) {
