@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+#!/usr/bin/node
 const numbers = process.argv.slice(2).map(argument => parseInt(argument, 10));
 
 if (numbers.length < 2) {
